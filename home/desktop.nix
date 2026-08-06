@@ -114,7 +114,7 @@ in
     gtklockLock
     playerctl
     wl-clipboard
-    waybar
+    inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.waybar
     kdePackages.dolphin
     logisimEvolution
   ];
