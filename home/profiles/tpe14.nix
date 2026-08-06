@@ -19,10 +19,17 @@ let
 in
 {
   imports = [
-    ./desktop.nix
-    ./voxtype.nix
+    ../modules/base
+    ../modules/agents/codex.nix
+    ../modules/agents/hermes.nix
+    ../modules/desktop
+    ../modules/voxtype
   ];
-  
+
+  home.username = "sorutrt";
+  home.homeDirectory = "/home/sorutrt";
+  home.stateVersion = "26.05";
+
   home.packages = with pkgs; [
     discordCanaryWayland
     xwayland-satellite

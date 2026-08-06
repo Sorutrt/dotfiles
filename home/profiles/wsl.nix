@@ -2,7 +2,8 @@
 
 {
   imports = [
-    ./common.nix
+    ../modules/base
+    ../modules/agents/codex.nix
   ];
 
   home.username = "nixos";

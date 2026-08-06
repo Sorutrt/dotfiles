@@ -74,7 +74,7 @@
 
           # home-manager settings
           home-manager-2605.nixosModules.home-manager
-          (mkHomeManagerModule "nixos" ./home/wsl.nix)
+          (mkHomeManagerModule "nixos" ./home/profiles/wsl.nix)
         ];
       };
 
@@ -90,7 +90,7 @@
 
           # home-manager settings
           home-manager-2605.nixosModules.home-manager
-          (mkHomeManagerModule "sorutrt" ./home/mba2013.nix)
+          (mkHomeManagerModule "sorutrt" ./home/profiles/mba2013.nix)
         ];
       };
       # --------- ThinkPad E14 Gen6 -------------------
@@ -105,7 +105,7 @@
 
           # home-manager settings
           home-manager-2605.nixosModules.home-manager
-          (mkHomeManagerModule "sorutrt" ./home/tpe14.nix)
+          (mkHomeManagerModule "sorutrt" ./home/profiles/tpe14.nix)
         ];
       };
 

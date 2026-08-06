@@ -52,7 +52,9 @@
 !/overlays/
 !/overlays/*.nix
 !/home/
-!/home/*
+!/home/**/*.nix
+!/home/**/*.patch
+/home/**/.**
 !/hosts/
 !/hosts/*
 

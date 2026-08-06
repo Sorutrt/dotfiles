@@ -2,7 +2,7 @@
 
 let
   voxtypeUnwrapped = inputs.voxtype.packages.${pkgs.stdenv.hostPlatform.system}.voxtype-onnx-unwrapped.overrideAttrs (oldAttrs: {
-    patches = (oldAttrs.patches or [ ]) ++ [ ./voxtype-moonshine-attention-mask.patch ];
+    patches = (oldAttrs.patches or [ ]) ++ [ ./moonshine-attention-mask.patch ];
   });
   voxtypeRuntimePackages = with pkgs; [
     wtype

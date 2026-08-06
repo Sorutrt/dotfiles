@@ -3,7 +3,7 @@
 let
   hermesPackage = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default;
   sharedSkillRoot = "${config.home.homeDirectory}/dotfiles/agents/skills";
-  sharedSkillSourceRoot = ../agents/skills;
+  sharedSkillSourceRoot = ../../../agents/skills;
 
   findSharedSkillDirs =
     relativePath: path:
@@ -43,4 +43,3 @@ in
 
   home.file = hermesSkillFiles;
 }
-
