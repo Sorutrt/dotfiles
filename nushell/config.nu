@@ -34,7 +34,7 @@ alias "jjnew" = jj new
 
 alias "winget upgrade all" = winget upgrade --all --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
 
-alias "niri" = exec niri-session
+alias "niri-start" = exec niri-session
 
 # starship settings
 mkdir ($nu.data-dir | path join "vendor/autoload")
