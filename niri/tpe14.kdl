@@ -1,5 +1,9 @@
 include "/home/sorutrt/dotfiles/niri/config.kdl"
 
+output "eDP-1" {
+    scale 1
+}
+
 binds {
     XF86Launch7 hotkey-overlay-title="Take a Screenshot" { screenshot; }
     Mod+V repeat=false hotkey-overlay-title="Toggle Voice Input" { spawn "voxtype" "record" "toggle"; }
