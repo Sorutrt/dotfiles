@@ -91,3 +91,8 @@ binds {
     XF86AudioPlay  allow-when-locked=true { spawn "playerctl" "play-pause"; }
     XF86AudioPrev  allow-when-locked=true { spawn "playerctl" "previous"; }
 }
+
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 16
+}
