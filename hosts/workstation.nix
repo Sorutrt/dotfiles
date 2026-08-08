@@ -36,6 +36,8 @@
 
   services.power-profiles-daemon.enable = true;
 
+  services.smartd.enable = true;
+
   services.keyd = {
     enable = true;
     keyboards.default.settings = {
