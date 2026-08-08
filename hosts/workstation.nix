@@ -73,6 +73,7 @@
     curl
     pciutils
     usbutils
+    smartmontools
     rofi
     gtklock
   ];
