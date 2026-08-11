@@ -10,6 +10,7 @@ in
     wget
     unstable.fzf
     ripgrep
+    tree
 
     # VCS
     git
