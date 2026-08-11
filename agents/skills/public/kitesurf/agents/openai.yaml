@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kitesurf"
+  short_description: "Use Cloudflare's stateless agent browser"
+  default_prompt: "Use $kitesurf to run a short-lived browser task with Cloudflare Kitesurf."
