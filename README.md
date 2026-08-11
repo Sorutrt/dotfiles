@@ -62,6 +62,28 @@ Codex は起動時には更新しない。npm と Codex を最新版へ更新す
 update-codex
 ```
 
+### Kitesurf
+
+Cloudflare Browser Run の Kitesurf は、Home Manager が追加する
+`kitesurf-mcp` を介して Hermes と Codex から利用する。Cloudflare で
+`Browser Rendering - Edit` 権限のカスタム API token を作成し、実値は
+リポジトリやエージェント設定へ書かず、Hermes の秘密情報ファイルへ置く。
+
+```sh
+hermes config env-path
+```
+
+表示された `.env` に次の2変数を設定する。
+
+```dotenv
+CLOUDFLARE_ACCOUNT_ID=<account-id>
+CLOUDFLARE_API_TOKEN=<api-token>
+```
+
+`kitesurf-mcp` はプロセス環境を優先し、未設定の場合は active profile の
+Hermes `.env` を読む。Hermes と Codex の MCP server command には共通して
+`kitesurf-mcp` を指定する。資格情報を設定した後、各クライアントを再起動する。
+
 
 ## Codex / Hermes skills
 repo-managed skill は `agents/skills/` 配下に置き、Codex と Hermes で共有する。

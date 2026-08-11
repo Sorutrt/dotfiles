@@ -4,6 +4,7 @@
   imports = [
     ../modules/base
     ../modules/agents/codex.nix
+    ../modules/agents/kitesurf.nix
   ];
 
   home.username = "nixos";

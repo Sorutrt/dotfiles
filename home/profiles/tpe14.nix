@@ -22,6 +22,7 @@ in
     ../modules/base
     ../modules/agents/codex.nix
     ../modules/agents/hermes.nix
+    ../modules/agents/kitesurf.nix
     ../modules/desktop
     ../modules/voxtype
   ];
