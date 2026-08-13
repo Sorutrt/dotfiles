@@ -36,6 +36,7 @@ in
     xwayland-satellite
     obsidian
     onlyoffice-desktopeditors
+    obs-studio
   ];
 
   xdg.configFile = {
