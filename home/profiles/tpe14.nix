@@ -16,6 +16,33 @@ let
       ln -s DiscordCanary "$out/bin/discord"
     '';
   };
+  aviutlWine = pkgs.runCommand "aviutl-wine" { } ''
+    mkdir -p "$out/bin" "$out/share/applications"
+
+    cat > "$out/bin/aviutl-wine" <<'EOF'
+    #!${pkgs.runtimeShell}
+    export WINEPREFIX="$HOME/.local/share/wineprefixes/aviutl"
+    export WINEDEBUG=-all
+    export LOCALE_ARCHIVE="${pkgs.glibcLocales}/lib/locale/locale-archive"
+    export LANG=ja_JP.UTF-8
+    export LC_ALL=ja_JP.UTF-8
+
+    cd "$HOME/aviutl"
+    exec ${pkgs.wineWow64Packages.stable}/bin/wine "$HOME/aviutl/aviutl.exe" "$@"
+    EOF
+    chmod +x "$out/bin/aviutl-wine"
+
+    cat > "$out/share/applications/aviutl.desktop" <<'EOF'
+    [Desktop Entry]
+    Type=Application
+    Name=AviUtl
+    Comment=Wine で AviUtl を起動
+    Exec=aviutl-wine %F
+    Terminal=false
+    Categories=AudioVideo;Video;
+    StartupNotify=true
+    EOF
+  '';
 in
 {
   imports = [
@@ -32,6 +59,7 @@ in
   home.stateVersion = "26.05";
 
   home.packages = with pkgs; [
+    aviutlWine
     discordCanaryWayland
     xwayland-satellite
     obsidian
