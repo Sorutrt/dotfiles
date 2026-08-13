@@ -1,6 +1,7 @@
 { pkgs, ... }:
 
 let
+  aviutlWinePackage = pkgs.wineWow64Packages.stableFull;
   aviutlLocales = pkgs.glibcLocales.override {
     allLocales = false;
     locales = [
@@ -24,14 +25,14 @@ let
     args=()
     for arg in "$@"; do
       if [[ "$arg" = /* && -e "$arg" ]]; then
-        args+=("$(${pkgs.wineWow64Packages.stable}/bin/winepath -w "$arg")")
+        args+=("$(${aviutlWinePackage}/bin/winepath -w "$arg")")
       else
         args+=("$arg")
       fi
     done
 
     cd "$HOME/aviutl"
-    exec ${pkgs.wineWow64Packages.stable}/bin/wine "$HOME/aviutl/aviutl.exe" "''${args[@]}"
+    exec ${aviutlWinePackage}/bin/wine "$HOME/aviutl/aviutl.exe" "''${args[@]}"
     EOF
     chmod +x "$out/bin/aviutl-wine"
 
