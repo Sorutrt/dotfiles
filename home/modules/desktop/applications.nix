@@ -28,5 +28,6 @@ in
     inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.waybar
     kdePackages.dolphin
     logisimEvolution
+    mpv
   ];
 }
