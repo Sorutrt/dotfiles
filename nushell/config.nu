@@ -30,9 +30,10 @@ alias lg = lazygit
 alias "jj fetch" = jj git fetch
 alias "jj push" = jj git push
 alias "jj clone" = jj git clone
-alias "jjnew" = jj new
-alias "jjst" = jj st
-alias "jjdesc" = jj desc -m
+alias "jn" = jj new
+alias "jst" = jj st
+alias "jdesc" = jj desc -m
+alias "jdiff" = jj diff
 
 alias "winget upgrade all" = winget upgrade --all --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
 
