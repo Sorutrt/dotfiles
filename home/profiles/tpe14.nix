@@ -38,6 +38,7 @@ in
     obsidian
     onlyoffice-desktopeditors
     obs-studio
+    unstable.google-chrome
   ];
 
   xdg.configFile = {
