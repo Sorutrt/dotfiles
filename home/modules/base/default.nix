@@ -11,6 +11,7 @@ in
     unstable.fzf
     ripgrep
     tree
+    jq
 
     # VCS
     git
