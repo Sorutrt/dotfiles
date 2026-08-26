@@ -19,6 +19,7 @@ in
   home.packages = with pkgs; [
     brightnessctl
     bottom
+    brave
     inputs.codex-desktop-linux.packages.${pkgs.stdenv.hostPlatform.system}.codex-desktop
     imagemagick
     libnotify
