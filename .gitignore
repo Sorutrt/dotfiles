@@ -43,6 +43,11 @@
 !/agents/skills/
 !/agents/skills/**
 
+# focused Hermes regression coverage
+!/tests/
+/tests/*
+!/tests/test_hermes_kanban_prompt_patch.py
+
 # OS
 !/windows/
 !/windows/*
