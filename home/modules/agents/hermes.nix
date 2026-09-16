@@ -2,6 +2,27 @@
 
 let
   upstreamHermesPackage = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  upstreamHermesSitePackages =
+    "${upstreamHermesPackage.passthru.hermesVenv}/${upstreamHermesPackage.passthru.python.sitePackages}";
+  patchedHermesAgentModules = pkgs.runCommand "hermes-kanban-control-modules" {
+    nativeBuildInputs = [ pkgs.patch ];
+  } ''
+    mkdir -p $out
+    cp -rL ${upstreamHermesSitePackages}/agent $out/agent
+    cp -rL ${upstreamHermesSitePackages}/hermes_cli $out/hermes_cli
+    cp -rL ${upstreamHermesSitePackages}/tools $out/tools
+    cp -L ${upstreamHermesSitePackages}/cli.py $out/cli.py
+    cp -L ${upstreamHermesSitePackages}/hermes_bootstrap.py $out/hermes_bootstrap.py
+    chmod -R u+w $out
+    patch -p1 -d $out < ${./patches/hermes-kanban-decompose-sticky-triage.patch}
+    patch -p1 -d $out < ${./patches/hermes-review-cost-controls.patch}
+  '';
+  hermesPackage = upstreamHermesPackage.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+    postFixup = (old.postFixup or "") + ''
+      wrapProgram $out/bin/hermes --prefix PYTHONPATH : ${patchedHermesAgentModules}
+    '';
+  });
   sharedSkillRoot = "${config.home.homeDirectory}/dotfiles/agents/skills";
   sharedSkillSourceRoot = ../../../agents/skills;
 
@@ -38,7 +59,7 @@ let
 in
 {
   home.packages = [
-    upstreamHermesPackage
+    hermesPackage
   ];
 
   home.file = hermesSkillFiles;

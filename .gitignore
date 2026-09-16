@@ -47,6 +47,8 @@
 !/tests/
 /tests/*
 !/tests/test_hermes_kanban_prompt_patch.py
+!/tests/test_hermes_kanban_decompose_patch.py
+!/tests/test_hermes_reviewer_cost_patches.py
 
 # OS
 !/windows/
