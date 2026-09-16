@@ -9,7 +9,7 @@
   time.timeZone = "Asia/Tokyo";
 
   i18n = {
-    defaultLocale = "en_US.UTF-8";
+    defaultLocale = "ja_JP.UTF-8";
     inputMethod = {
       enable = true;
       type = "fcitx5";
