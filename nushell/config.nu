@@ -39,6 +39,8 @@ alias "winget upgrade all" = winget upgrade --all --silent --disable-interactivi
 
 alias "niri-start" = exec niri-session
 
+alias "unzip" = 7z x
+
 # starship settings
 mkdir ($nu.data-dir | path join "vendor/autoload")
 starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
