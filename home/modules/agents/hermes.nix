@@ -17,12 +17,16 @@ let
     patch -p1 -d $out < ${./patches/hermes-kanban-decompose-sticky-triage.patch}
     patch -p1 -d $out < ${./patches/hermes-review-cost-controls.patch}
   '';
-  hermesPackage = upstreamHermesPackage.overrideAttrs (old: {
-    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
-    postFixup = (old.postFixup or "") + ''
-      wrapProgram $out/bin/hermes --prefix PYTHONPATH : ${patchedHermesAgentModules}
+  hermesPackage = pkgs.symlinkJoin {
+    name = "hermes-agent-patched-${upstreamHermesPackage.version}";
+    paths = [ upstreamHermesPackage ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      rm $out/bin/hermes
+      makeWrapper ${upstreamHermesPackage}/bin/hermes $out/bin/hermes \
+        --prefix PYTHONPATH : ${patchedHermesAgentModules}
     '';
-  });
+  };
   sharedSkillRoot = "${config.home.homeDirectory}/dotfiles/agents/skills";
   sharedSkillSourceRoot = ../../../agents/skills;
 
