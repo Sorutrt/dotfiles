@@ -16,6 +16,7 @@ let
     chmod -R u+w $out
     patch -p1 -d $out < ${./patches/hermes-kanban-decompose-sticky-triage.patch}
     patch -p1 -d $out < ${./patches/hermes-review-cost-controls.patch}
+    patch -p1 -d $out < ${./patches/hermes-nix-launcher-root.patch}
   '';
   hermesPackage = pkgs.symlinkJoin {
     name = "hermes-agent-patched-${upstreamHermesPackage.version}";

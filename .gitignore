@@ -51,6 +51,7 @@
 !/tests/test_hermes_reviewer_cost_patches.py
 !/tests/check-hermes-package.sh
 !/tests/check-hermes-runtime-boundary.sh
+!/tests/hermes_gateway_boundary.py
 
 # OS
 !/windows/
