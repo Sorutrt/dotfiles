@@ -24,7 +24,8 @@ let
     postBuild = ''
       rm $out/bin/hermes
       makeWrapper ${upstreamHermesPackage}/bin/hermes $out/bin/hermes \
-        --prefix PYTHONPATH : ${patchedHermesAgentModules}
+        --prefix PYTHONPATH : ${patchedHermesAgentModules} \
+        --run 'export HERMES_RUNTIME_DIR="''${HERMES_RUNTIME_DIR:-''${HERMES_HOME:-$HOME/.hermes}/tools}"'
     '';
   };
   sharedSkillRoot = "${config.home.homeDirectory}/dotfiles/agents/skills";
