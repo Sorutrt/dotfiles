@@ -2,20 +2,6 @@
 
 let
   upstreamHermesPackage = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  patchedHermesAgentModules = pkgs.runCommand "hermes-kanban-worker-guidance-modules" {
-    nativeBuildInputs = [ pkgs.patch ];
-  } ''
-    mkdir -p $out
-    cp -rL ${upstreamHermesPackage.passthru.hermesVenv}/lib/python3.12/site-packages/agent $out/agent
-    chmod u+w $out/agent $out/agent/agent_init.py $out/agent/system_prompt.py
-    patch -p1 -d $out < ${./patches/hermes-kanban-worker-guidance-task-env.patch}
-  '';
-  hermesPackage = upstreamHermesPackage.overrideAttrs (old: {
-    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
-    postFixup = (old.postFixup or "") + ''
-      wrapProgram $out/bin/hermes --prefix PYTHONPATH : ${patchedHermesAgentModules}
-    '';
-  });
   sharedSkillRoot = "${config.home.homeDirectory}/dotfiles/agents/skills";
   sharedSkillSourceRoot = ../../../agents/skills;
 
@@ -52,7 +38,7 @@ let
 in
 {
   home.packages = [
-    hermesPackage
+    upstreamHermesPackage
   ];
 
   home.file = hermesSkillFiles;
