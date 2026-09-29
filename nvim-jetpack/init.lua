@@ -66,6 +66,7 @@ if jetpack_available then
     cmd = nvim_tree_commands,
     requires = { 'nvim-web-devicons' },
   })
+  jetpack.add('ibhagwan/fzf-lua')
   jetpack['end']()
 else
   vim.notify('Failed to install vim-jetpack: ' .. jetpack_path, vim.log.levels.ERROR)
@@ -106,6 +107,18 @@ vim.keymap.set('n', '<C-k>', '<C-w>k', opts)
 vim.keymap.set('n', '<C-l>', '<C-w>l', opts)
 vim.keymap.set('n', 'x', '"_x', opts)
 vim.keymap.set('n', '<leader>t', '<Cmd>NvimTreeToggle<CR>', opts)
+vim.keymap.set('n', '<leader>f', function()
+  require('fzf-lua').files({
+    previewer = 'builtin',
+    winopts = { preview = { hidden = false } },
+  })
+end, { desc = 'Search files' })
+vim.keymap.set('n', '<leader>g', function()
+  require('fzf-lua').live_grep({
+    previewer = 'builtin',
+    winopts = { preview = { hidden = false } },
+  })
+end, { desc = 'Search lines' })
 vim.keymap.set('n', '<leader>s', '<Cmd>edit $MYVIMRC<CR>', opts)
 vim.keymap.set('n', '<leader>r', '<Cmd>source $MYVIMRC<CR>', opts)
 if jetpack_can_sync then
