@@ -37,6 +37,19 @@ voxtype setup check
 `Mod+V` を1回押すと録音を開始し、もう1回押すと停止して、認識した日本語を
 カーソル位置へ入力する。
 
+### tpe14 の指紋認証
+
+設定を反映してから指紋を登録・確認する。指紋認証は画面ロック（gtklock）と
+`sudo` にだけ適用し、従来のパスワード認証も利用できる。
+
+```sh
+sudo nixos-rebuild switch --flake .#tpe14
+fprintd-enroll
+fprintd-verify
+```
+
+確認するときは `sudo -k` の後に `sudo true` を実行し、画面ロックも解除してみる。
+
 ### 開発時
 確認
 ```

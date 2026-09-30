@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [
@@ -8,6 +8,13 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "tpe14-nixos";
+
+  # services.fprintd.enable would also enable fingerprint auth for other PAM services.
+  services.dbus.packages = [ config.services.fprintd.package ];
+  systemd.packages = [ config.services.fprintd.package ];
+  environment.systemPackages = [ config.services.fprintd.package ];
+  security.pam.services.gtklock.fprintAuth = true;
+  security.pam.services.sudo.fprintAuth = true;
 
   services.power-profiles-daemon.enable = lib.mkForce false;
   services.auto-cpufreq = {
