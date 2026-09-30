@@ -16,7 +16,7 @@ PATCHES = ROOT / "home/modules/agents/patches"
 @pytest.fixture(scope="module")
 def overlay(tmp_path_factory):
     lock = json.loads((ROOT / "flake.lock").read_text())
-    assert lock["nodes"]["hermes-agent"]["locked"]["rev"] == "b81c5811b7c37c048b8729db00a7f1c23e3a0432"
+    assert lock["nodes"]["hermes-agent"]["locked"]["rev"] == "38d3dbce4adbb9074a34214eb330237a129e5904"
     source = Path(os.environ["HERMES_UPSTREAM_SOURCE"])
     target = tmp_path_factory.mktemp("cost-overlay")
     for name in ("agent", "hermes_cli", "tools"):
