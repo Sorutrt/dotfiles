@@ -36,3 +36,7 @@ Comments are only for progress, blockers, and diagnosis; they are not a final ha
 ## Boundaries
 
 Do not start old backlog or another objective without authorization. Keep human gates for push, deployment, activation, protected files, live sudo, provider changes, privileges, money risk, and resource-envelope expansion. Use the project workflow source of truth and templates where the repository provides them.
+
+## Agent Model Routing Changes
+
+When changing an agent-role model or provider, follow the shared [`model-routing-policy-sync`](../model-routing-policy-sync/SKILL.md) procedure. Keep that skill as the single source of truth for discovery, policy synchronization, independent readback/review, protected-file approval, and session-boundary checks; do not duplicate those steps here.
