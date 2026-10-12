@@ -125,24 +125,6 @@
      The same sentinel applies when credential resolution itself is a quota/rate-limit
      AuthError (no turn result object is produced). One that failed on a terminal provider
      error (credential revoked, model gone) exits ``KANBAN_TERMINAL_PROVIDER_EXIT_CODE``
-@@ -274,7 +277,7 @@
- 
-     # Kanban goal_mode: keep working in THIS session until a judge agrees the card is
-     # done, the worker terminates it, or the turn budget runs out (sticky block).
--    if os.environ.get("HERMES_KANBAN_GOAL_MODE") == "1":
-+    if os.environ.get("HERMES_KANBAN_GOAL_MODE") == "1" and not _single_query_exit_code(result):
-         try:
-             _run_kanban_goal_loop_q(cli, response)
-         except Exception as _goal_exc:
-@@ -503,7 +506,7 @@
-         # Kanban goal_mode on the `-q` path: same judge loop as `-Q`, but each follow-up turn
-         # runs through cli.chat so the worker log keeps its live tool feed (the dispatcher
-         # used to force -Q here, which left goal_mode cards with a blank Worker log).
--        if os.environ.get("HERMES_KANBAN_GOAL_MODE") == "1":
-+        if os.environ.get("HERMES_KANBAN_GOAL_MODE") == "1" and not _single_query_exit_code(cli._last_turn_result):
-             try:
-                 _run_kanban_goal_loop_chat(cli, response or "")
-             except Exception as _goal_exc:
 --- a/hermes_cli/kanban_db_dispatch.py
 +++ b/hermes_cli/kanban_db_dispatch.py
 @@ -895,11 +895,11 @@

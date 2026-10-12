@@ -9,10 +9,9 @@
  
  #: Launcher command names — keep in lockstep with scripts/install.ps1
  #: Publish-UserCommand and hermes_cli/_install_repair.py.
-@@ -92,7 +92,23 @@
+@@ -113,2 +113,14 @@
      return os.name == "nt"
- 
- 
+
 +def local_launcher_dir(repo_root: Path, *, home: str | Path | None = None) -> Path:
 +    """Keep Nix code immutable; key writable launchers by the exact closure."""
 +    root = Path(repo_root).resolve()
@@ -25,8 +24,8 @@
 +    return root / ".hermes" / "bin"
 +
 +
- def resolve_store_python(repo_root: Path) -> Path | None:
-     """Read PM's committed Python tool, without adopting unrecorded bytes."""
+@@ -125,1 +137,5 @@
+     """
 +    if Path(repo_root).resolve().is_relative_to("/nix/store"):
 +        # A user's PM facts belong to a source installation, not this Nix
 +        # closure. Its launchers must retain the packaged interpreter/deps.
