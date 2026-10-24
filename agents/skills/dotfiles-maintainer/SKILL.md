@@ -37,3 +37,13 @@ Use this skill when editing this repository. Keep changes scoped to the target p
   `nix shell nixpkgs#powershell -c pwsh -NoProfile -Command '$testScripts = @("windows/tests/Links.Tests.ps1", "windows/tests/CodexSkills.Tests.ps1"); foreach ($testScript in $testScripts) { & $testScript }'`
 - When running Windows behavior tests on Linux through `nixpkgs#powershell`, skip Windows-specific filesystem operations such as junction creation, but keep them active in `windows-latest` CI.
 - If `nix shell` or `nix search` fails in the sandbox because it cannot access the Nix daemon or `/home/nixos/.cache/nix`, rerun the same command with the required sandbox escalation instead of changing the test approach.
+
+## Known Issues
+
+- `mba2013` full-system evaluation can fail after a kernel update because its
+  `permittedInsecurePackages` entry names an older `broadcom-sta` build. On
+  2026-10-24 it allowed kernel `6.18.41`, while the pinned nixpkgs selected
+  `6.18.57`. Check `hosts/mba2013/configuration.nix` before full-system checks;
+  validate unrelated application options directly when this blocks evaluation.
+  Do not enable insecure packages or change the Wi-Fi driver exemption as part
+  of an unrelated task.

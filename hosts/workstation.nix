@@ -1,5 +1,17 @@
 { inputs, pkgs, ... }:
 
+let
+  firefoxNightly = inputs.firefox-nightly.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin;
+  firefoxPlatform = {
+    x86_64-linux = "linux-x86_64";
+    aarch64-linux = "linux-aarch64";
+  }.${pkgs.stdenv.hostPlatform.system};
+  # Match the language pack to the Nightly build pinned by flake.lock.
+  firefoxJapaneseLanguagePack = builtins.replaceStrings
+    [ "-mozilla-central/" ".en-US.${firefoxPlatform}.tar.xz" ]
+    [ "-mozilla-central-l10n/${firefoxPlatform}/xpi/" ".ja.langpack.xpi" ]
+    firefoxNightly.unwrapped.src.url;
+in
 {
   boot.loader.systemd-boot.enable = true;
 
@@ -59,7 +71,13 @@
   programs = {
     firefox = {
       enable = true;
-      package = inputs.firefox-nightly.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin;
+      package = firefoxNightly;
+      policies = (builtins.fromJSON (builtins.readFile ../firefox/policies.json)).policies // {
+        ExtensionSettings."langpack-ja@firefox.mozilla.org" = {
+          installation_mode = "normal_installed";
+          install_url = firefoxJapaneseLanguagePack;
+        };
+      };
     };
     niri.enable = true;
   };

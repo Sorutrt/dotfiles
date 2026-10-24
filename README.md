@@ -22,6 +22,17 @@ systemctl status niri
 `niri` 起動時に `awww-daemon` を起動する。壁紙は
 `~/Pictures/Wallpaper/` に置き、`Mod+Shift+W` で開く rofi から選択する。
 
+### ターミナルと Firefox Nightly の言語
+
+foot で起動するシェルとコマンドは英語（UTF-8）、Firefox Nightly の画面と
+Web サイトへの言語指定は日本語優先にする。日本語入力は引き続き利用できる。
+
+foot の変更は新しく開いたウィンドウから反映される。Firefox は
+`sudo nixos-rebuild switch --flake .#tpe14`（mba2013 は `.#mba2013`）の後に
+再起動する。初回起動時に、その Nightly ビルドに対応する日本語パックを
+Mozilla から取得するため、ネット接続が必要。画面が英語のままなら、パックの
+導入完了後にもう一度再起動する。
+
 ### tpe14 の音声入力
 
 VoxType と量子化版 Moonshine Voice `tiny-ja` を使う。モデルはHome Managerで

@@ -1,0 +1,11 @@
+{
+  "policies": {
+    "RequestedLocales": ["ja", "en-US"],
+    "Preferences": {
+      "intl.accept_languages": {
+        "Value": "ja,en-US,en",
+        "Status": "user"
+      }
+    }
+  }
+}

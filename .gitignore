@@ -87,6 +87,8 @@
 !/waybar/style.css
 !/foot/
 !/foot/foot.ini
+!/firefox/
+!/firefox/policies.json
 !/mako/
 !/mako/config
 !/gtklock/
