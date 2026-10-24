@@ -47,11 +47,9 @@
 !/tests/
 /tests/*
 !/tests/test_hermes_kanban_prompt_patch.py
-!/tests/test_hermes_kanban_decompose_patch.py
-!/tests/test_hermes_reviewer_cost_patches.py
 !/tests/check-hermes-package.sh
 !/tests/check-hermes-runtime-boundary.sh
-!/tests/hermes_gateway_boundary.py
+!/tests/hermes_nix_gateway.py
 
 # OS
 !/windows/
@@ -64,6 +62,7 @@
 !/home/
 !/home/**/*.nix
 !/home/**/*.patch
+!/home/modules/agents/hermes-launch.py
 /home/**/.**
 !/hosts/
 !/hosts/*

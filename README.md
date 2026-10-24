@@ -119,3 +119,12 @@ dotfiles 固有の AI ルールはルートの `AGENTS.md` に置く。これは
 public skill を更新したいときは、配布先から直接編集せず、この repo の `agents/skills/public/<skill-name>/` を更新する。
 
 反映後は Codex を再起動する。Hermes では新しいセッションを開始するか、実行中のセッションで `/reload-skills` を実行する。
+
+## Hermes のプロジェクト固有制御
+
+全ユーザー向け Hermes は upstream のパッケージを使い、Kanban/費用制御の Python patch は適用しません。
+Nix の Python を Hermes が自己管理・置換しないよう、起動時に管理主体の判定だけを補正します。Hermes のソースは書き換えません。
+`nixos-rebuild` は ky0te1 の独自制御に依存しません。共有 skill の配布は従来どおりです。
+ky0te1 は同リポジトリの独立した `flake.lock` と `scripts/hermes-ky0te1` を使います。
+その予算・反復回数・看板移行手順は ky0te1 の `docs/hermes-resource-controls.md` が正本です。
+Hermes の更新は dotfiles と ky0te1 で別々に行います。
