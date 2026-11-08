@@ -111,6 +111,7 @@ Hermes `.env` を読む。Hermes と Codex の MCP server command には共通�
 
 ## Codex / Hermes skills
 repo-managed skill は `agents/skills/` 配下に置き、Codex と Hermes で共有する。
+ky0te1の収集・欠損調査・配備準備の知見は `agents/skills/private/ky0te1-operations/` に保持する。資金経路・policy比較の知見は `agents/skills/private/ky0te1-evaluation/` に保持する。Hermes固有のカード/TTY手順は移植せず、実際の再開点はky0te1リポジトリの `docs/NEXT_ACTION.md` を参照する。
 
 - custom skill: `agents/skills/<skill-name>/`
 - public skill: `agents/skills/public/<skill-name>/`
