@@ -95,6 +95,10 @@ vim.keymap.set('i', '<CR>', function()
   return vim.fn.pumvisible() == 1 and vim.fn['coc#_select_confirm']() or vim.api.nvim_replace_termcodes("<C-g>u<CR><c-r>=coc#on_enter()<CR>", true, true, true)
 end, { noremap = true, expr = true, silent = true })
 
+vim.keymap.set("i", "<Tab>",
+  'coc#pum#visible() ? coc#pum#select_confirm() : "<Tab>"',
+  { expr = true, silent = true }
+)
 
 -- ========================================
 -- Keybindings
