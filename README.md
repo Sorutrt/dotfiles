@@ -61,6 +61,30 @@ fprintd-verify
 
 確認するときは `sudo -k` の後に `sudo true` を実行し、画面ロックも解除してみる。
 
+### 外出先から TPE14 の DeepSeek Harness Web を使う
+
+Tailscale を有効にした後、TPE14 とスマートフォンを同じ tailnet に参加させる。DSH Web は loopback の 3080 番で起動し、Tailscale Serve 経由で tailnet 内に HTTPS 公開する。
+
+```sh
+sudo nixos-rebuild switch --flake .#tpe14
+sudo tailscale up
+```
+
+TPE14 のログインを完了し、スマートフォンにも Tailscale を導入して同じアカウントでログインする。TPE14 の MagicDNS 名（例: `tpe14-nixos.<tailnet>.ts.net`）を確認し、次の `<magicdns-name>` をその名前に置き換えて DSH Web を起動する。
+
+```sh
+dsh web --no-open --public-url https://<magicdns-name> --trusted-host <magicdns-name>
+```
+
+DSH Web を起動したまま、別ターミナルで tailnet に公開する。
+
+```sh
+tailscale serve --bg 3080
+tailscale serve status
+```
+
+`tailscale serve status` で HTTPS 公開を確認し、DSH が出力する起動 URL をスマートフォンで開く。起動 URL にはセッショントークンが含まれるため、共有しない。Serve は tailnet 内だけに公開される。公開用の `tailscale funnel` は使わない。
+
 ### 開発時
 確認
 ```
@@ -109,8 +133,9 @@ Hermes `.env` を読む。Hermes と Codex の MCP server command には共通�
 `kitesurf-mcp` を指定する。資格情報を設定した後、各クライアントを再起動する。
 
 
-## Codex / Hermes skills
-repo-managed skill は `agents/skills/` 配下に置き、Codex と Hermes で共有する。
+## Codex / Hermes / DeepSeek Harness のスキル
+
+repo-managed skill は `agents/skills/` 配下に置き、Codex、Hermes、TPE14 の DeepSeek Harness で共有する。
 ky0te1の収集・欠損調査・配備準備の知見は `agents/skills/private/ky0te1-operations/` に保持する。資金経路・policy比較の知見は `agents/skills/private/ky0te1-evaluation/` に保持する。Hermes固有のカード/TTY手順は移植せず、実際の再開点はky0te1リポジトリの `docs/NEXT_ACTION.md` を参照する。
 
 - custom skill: `agents/skills/<skill-name>/`
@@ -119,6 +144,7 @@ ky0te1の収集・欠損調査・配備準備の知見は `agents/skills/private
 
 - NixOS: `home/common.nix` が `SKILL.md` を持つ skill を `~/.codex/skills/...` に symlink し、グローバル用の `codex/AGENTS.md` を `~/.codex/AGENTS.md` に link する
 - NixOS: `home/hermes.nix` が同じ skill を `~/.hermes/skills/...` に symlink する
+- TPE14: `home/modules/agents/deepseek-harness.nix` が `private/` を含む共有スキルを `~/.dsh/skills/<name>/` に symlink する。スキルのディレクトリ名は重複しないようにし、新しいスキルを追加したら `sudo nixos-rebuild switch --flake .#tpe14` で反映する
 - NixOS: `home/common.nix` が `tokf hook install --global --tool codex` を activation で実行する
 - Windows: `windows/install.ps1` が相対パスを維持して `~/.codex/skills/...` の symlink を張る
 - Windows: `windows/install.ps1` がグローバル用の `codex/AGENTS.md` を `~/.codex/AGENTS.md` に link する
@@ -127,6 +153,8 @@ ky0te1の収集・欠損調査・配備準備の知見は `agents/skills/private
 - `.codex/skills/.system` や他のローカル skill はこの repo では管理しない
 
 dotfiles 固有の AI ルールはルートの `AGENTS.md` に置く。これはリポジトリルートで起動した Codex と Hermes の両方が読む。グローバルに配布する `codex/AGENTS.md` には Codex 向けの全プロジェクト共通ルールだけを書く。
+
+TPE14 の DeepSeek Harness は、このリポジトリのルートの `AGENTS.md` を `~/.dsh/AGENTS.md` に symlink して使う。新しいセッションでは、作業対象のプロジェクトにある `AGENTS.md` も自動で読み込まれる。
 
 public skill を更新したいときは、配布先から直接編集せず、この repo の `agents/skills/public/<skill-name>/` を更新する。
 

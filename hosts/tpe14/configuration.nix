@@ -9,6 +9,8 @@
 
   networking.hostName = "tpe14-nixos";
 
+  services.tailscale.enable = true;
+
   # services.fprintd.enable would also enable fingerprint auth for other PAM services.
   services.dbus.packages = [ config.services.fprintd.package ];
   systemd.packages = [ config.services.fprintd.package ];
