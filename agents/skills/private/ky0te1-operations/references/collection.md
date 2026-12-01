@@ -33,3 +33,11 @@ Record deployed revision and deployment time for each date. A narrow fix may pre
 Keep production unchanged during authorized isolated shadow observation. Read back timer catch-up semantics (`Persistent`, `OnBootSec`, next trigger); enabling a timer can start immediately. Late catch-up/no_work is not Day 1. Count completed paired natural calendar dates, not scheduled cards or elapsed waiting time. Reuse the user's approved observation method; no Kanban polling/scheduler is required by this skill.
 
 Report candidate/extend/block with evidence. Candidate selection is not authorization to switch production. The first real data-bearing run remains a separate acceptance check.
+
+## Local offline collection: retained environment and timeout evidence
+
+Observed 2026-11-30 in the November 5–18 local preparation run:
+
+- A present `.venv/bin/python` symlink can fail with “No such file or directory” when its pinned `/nix/store/...-python...` target is absent. Confirm the target with `readlink`/existence checks; do not infer that project data or the venv directory was deleted. Restore the same locked environment with the normal `0_base` `nix develop -c ...` workflow. For long jobs, `nix develop --profile <task-run>/nix-profile -c ...` retains the development environment. Do not change model/package versions as a shortcut.
+- `tokf run nix develop ...` can appear silent while many store paths are downloading because output is buffered. The observed restoration required Python and its libraries plus development tools. Check existing paths and the specific client process; silence alone does not establish a deadlock. Never stop the shared nix-daemon. If diagnosis requires interruption, target only the task-owned client and retain its resulting output.
+- HTTP status 0 and curl exit 28 at the configured connection timeout do not identify DNS, TCP, or TLS as the cause. Retain curl phase timings and stderr before making that claim. The task-local collector now uses 20-second connection / 45-second total limits and excludes an isolated no-response timeout without retry, waits 60 seconds, and stops at 3 consecutive or 5 new timeouts in one run. Other HTTP/transport errors still stop. This is the local exploration workflow, not a production collector change or general retry authorization; verify the current run script and user scope before reuse.
