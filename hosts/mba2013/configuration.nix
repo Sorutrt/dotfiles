@@ -20,9 +20,8 @@
 
   services.thermald.enable = true;
 
-  nixpkgs.config.permittedInsecurePackages = [
-    "broadcom-sta-6.30.223.271-59-6.18.41"
-  ];
+  nixpkgs.config.allowInsecurePredicate =
+    pkg: builtins.elem (pkgs.lib.getName pkg) [ "broadcom-sta" ];
 
   boot.extraModulePackages = with config.boot.kernelPackages; [
     broadcom_sta
