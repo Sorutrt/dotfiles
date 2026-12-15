@@ -44,7 +44,7 @@ A compact cheat-sheet for day-to-day **Jujutsu (`jj`)** work in this environment
 ## Guardrails
 
 - Use `jj` as the default VCS interface for this project.
-- After starting a task with `jj new`, set a concise change description with `jj describe -m "type: 日本語の説明"`.
+- Always set or update the working-copy change description with `jj describe -m "type: 日本語の説明"` (`jj desc -m "..."`) on every task that modifies files—whether or not you ran `jj new` first—and verify with `jj status` / `jj log` before finishing so `@` is never left with an empty or stale description.
 - Use `git` only when a read-only compatibility check or an external integration requires it.
 - To discard an entirely incorrect working-copy change, inspect `jj status` and `jj diff`, then run `jj abandon`. Use `jj restore` or partial editing instead when any part must be kept.
 - Before doing a task that is obvious in Git but unclear in `jj`, look up the `jj` workflow first.
