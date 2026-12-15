@@ -2,6 +2,7 @@
 
 let
   voxtypeUnwrapped = inputs.voxtype.packages.${pkgs.stdenv.hostPlatform.system}.voxtype-onnx-unwrapped.overrideAttrs (oldAttrs: {
+    buildInputs = oldAttrs.buildInputs ++ (with pkgs.unstable; [ oniguruma sqlite ]);
     patches = (oldAttrs.patches or [ ]) ++ [ ./moonshine-attention-mask.patch ];
   });
   voxtypeRuntimePackages = with pkgs; [

@@ -40,6 +40,11 @@ Use this skill when editing this repository. Keep changes scoped to the target p
 
 ## Known Issues
 
+- After a nixpkgs-unstable update, VoxType 0.7.2 can fail to find
+  `oniguruma.pc` during compilation or `-lsqlite3` during linking. Its Rust
+  dependencies use system libraries. Supply `oniguruma` and `sqlite` from
+  the same unstable package set in the unwrapped package's `buildInputs` in
+  `home/modules/voxtype/default.nix`.
 - `mba2013` full-system evaluation can fail after a kernel update because its
   `permittedInsecurePackages` entry names an older `broadcom-sta` build. On
   2026-10-24 it allowed kernel `6.18.41`, while the pinned nixpkgs selected

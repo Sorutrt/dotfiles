@@ -1,6 +1,9 @@
 { inputs, pkgs, ... }:
 
 let
+  waybar = inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.waybar.overrideAttrs (old: {
+    buildInputs = old.buildInputs ++ [ pkgs.unstable.libcava ];
+  });
   mozcTool = pkgs.writeShellScriptBin "mozc_tool" ''
     exec ${pkgs.mozc}/lib/mozc/mozc_tool "$@"
   '';
@@ -25,7 +28,7 @@ in
     mozcTool
     playerctl
     wl-clipboard
-    inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.waybar
+    waybar
     kdePackages.dolphin
     logisimEvolution
     mpv

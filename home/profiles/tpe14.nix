@@ -22,6 +22,7 @@ in
     ../modules/aviutl
     ../modules/base
     ../modules/agents/codex.nix
+    ../modules/agents/deepseek-harness.nix
     ../modules/agents/hermes.nix
     ../modules/agents/kitesurf.nix
     ../modules/desktop
