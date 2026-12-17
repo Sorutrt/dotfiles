@@ -4,7 +4,6 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
     firefox-nightly.url = "github:nix-community/flake-firefox-nightly";
-    hermes-agent.url = "github:NousResearch/hermes-agent";
     waybar = {
       url = "github:Alexays/Waybar";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

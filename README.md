@@ -113,37 +113,29 @@ update-codex
 ### Kitesurf
 
 Cloudflare Browser Run の Kitesurf は、Home Manager が追加する
-`kitesurf-mcp` を介して Hermes と Codex から利用する。Cloudflare で
+`kitesurf-mcp` を介して Codex から利用する。Cloudflare で
 `Browser Rendering - Edit` 権限のカスタム API token を作成し、実値は
-リポジトリやエージェント設定へ書かず、Hermes の秘密情報ファイルへ置く。
-
-```sh
-hermes config env-path
-```
-
-表示された `.env` に次の2変数を設定する。
+リポジトリやエージェント設定へ書かず、Codex のプロセス環境に次の2変数を設定する。
 
 ```dotenv
 CLOUDFLARE_ACCOUNT_ID=<account-id>
 CLOUDFLARE_API_TOKEN=<api-token>
 ```
 
-`kitesurf-mcp` はプロセス環境を優先し、未設定の場合は active profile の
-Hermes `.env` を読む。Hermes と Codex の MCP server command には共通して
-`kitesurf-mcp` を指定する。資格情報を設定した後、各クライアントを再起動する。
+Codex の MCP server command には `kitesurf-mcp` を指定する。
+資格情報を設定した後、Codex を再起動する。
 
 
-## Codex / Hermes / DeepSeek Harness のスキル
+## Codex / DeepSeek Harness のスキル
 
-repo-managed skill は `agents/skills/` 配下に置き、Codex、Hermes、TPE14 の DeepSeek Harness で共有する。
-ky0te1の収集・欠損調査・配備準備の知見は `agents/skills/private/ky0te1-operations/` に保持する。資金経路・policy比較の知見は `agents/skills/private/ky0te1-evaluation/` に保持する。Hermes固有のカード/TTY手順は移植せず、実際の再開点はky0te1リポジトリの `docs/NEXT_ACTION.md` を参照する。
+repo-managed skill は `agents/skills/` 配下に置き、Codex と TPE14 の DeepSeek Harness で共有する。
+ky0te1の収集・欠損調査・配備準備の知見は `agents/skills/private/ky0te1-operations/` に保持する。資金経路・policy比較の知見は `agents/skills/private/ky0te1-evaluation/` に保持する。実際の再開点はky0te1リポジトリの `docs/NEXT_ACTION.md` を参照する。
 
 - custom skill: `agents/skills/<skill-name>/`
 - public skill: `agents/skills/public/<skill-name>/`
 - `SKILL.md` を持つディレクトリが skill として公開対象になる
 
 - NixOS: `home/common.nix` が `SKILL.md` を持つ skill を `~/.codex/skills/...` に symlink し、グローバル用の `codex/AGENTS.md` を `~/.codex/AGENTS.md` に link する
-- NixOS: `home/hermes.nix` が同じ skill を `~/.hermes/skills/...` に symlink する
 - TPE14: `home/modules/agents/deepseek-harness.nix` が `private/` を含む共有スキルを `~/.dsh/skills/<name>/` に symlink する。スキルのディレクトリ名は重複しないようにし、新しいスキルを追加したら `sudo nixos-rebuild switch --flake .#tpe14` で反映する
 - NixOS: `home/common.nix` が `tokf hook install --global --tool codex` を activation で実行する
 - Windows: `windows/install.ps1` が相対パスを維持して `~/.codex/skills/...` の symlink を張る
@@ -152,19 +144,10 @@ ky0te1の収集・欠損調査・配備準備の知見は `agents/skills/private
 - 既存の unmanaged skill が repo 側と同一内容なら、Windows では repo-managed な symlink に置き換える
 - `.codex/skills/.system` や他のローカル skill はこの repo では管理しない
 
-dotfiles 固有の AI ルールはルートの `AGENTS.md` に置く。これはリポジトリルートで起動した Codex と Hermes の両方が読む。グローバルに配布する `codex/AGENTS.md` には Codex 向けの全プロジェクト共通ルールだけを書く。
+dotfiles 固有の AI ルールはルートの `AGENTS.md` に置く。グローバルに配布する `codex/AGENTS.md` には Codex 向けの全プロジェクト共通ルールだけを書く。
 
 TPE14 の DeepSeek Harness は、このリポジトリのルートの `AGENTS.md` を `~/.dsh/AGENTS.md` に symlink して使う。新しいセッションでは、作業対象のプロジェクトにある `AGENTS.md` も自動で読み込まれる。
 
 public skill を更新したいときは、配布先から直接編集せず、この repo の `agents/skills/public/<skill-name>/` を更新する。
 
-反映後は Codex を再起動する。Hermes では新しいセッションを開始するか、実行中のセッションで `/reload-skills` を実行する。
-
-## Hermes のプロジェクト固有制御
-
-全ユーザー向け Hermes は upstream のパッケージを使い、Kanban/費用制御の Python patch は適用しません。
-Nix の Python を Hermes が自己管理・置換しないよう、起動時に管理主体の判定だけを補正します。Hermes のソースは書き換えません。
-`nixos-rebuild` は ky0te1 の独自制御に依存しません。共有 skill の配布は従来どおりです。
-ky0te1 は同リポジトリの独立した `flake.lock` と `scripts/hermes-ky0te1` を使います。
-その予算・反復回数・看板移行手順は ky0te1 の `docs/hermes-resource-controls.md` が正本です。
-Hermes の更新は dotfiles と ky0te1 で別々に行います。
+反映後は Codex を再起動する。
